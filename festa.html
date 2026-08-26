@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Festa do Codex</title>
+    <link rel="stylesheet" href="festa.css" />
+  </head>
+  <body>
+    <div class="luzes" aria-hidden="true"></div>
+    <main>
+      <span class="convite">VOCÊ CHEGOU À FESTA</span>
+      <h1>🎉 Deu certo, GTA! 🎉</h1>
+      <p>Seu site agora tem duas páginas — e a comemoração já começou.</p>
+      <div class="acoes">
+        <button id="confete">Soltar mais confetes</button>
+        <a href="index.html">Voltar ao início</a>
+      </div>
+    </main>
+
+    <div id="chuva" aria-hidden="true"></div>
+
+    <script>
+      const chuva = document.querySelector("#chuva");
+      const cores = ["#ff4d8d", "#ffd84d", "#63e6be", "#7c8cff", "#ffffff"];
+
+      function celebrar(quantidade = 90) {
+        for (let i = 0; i < quantidade; i += 1) {
+          const confete = document.createElement("i");
+          confete.style.left = `${Math.random() * 100}%`;
+          confete.style.background = cores[Math.floor(Math.random() * cores.length)];
+          confete.style.animationDelay = `${Math.random() * 0.8}s`;
+          confete.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+          confete.style.transform = `rotate(${Math.random() * 360}deg)`;
+          chuva.appendChild(confete);
+          setTimeout(() => confete.remove(), 5000);
+        }
+      }
+
+      document.querySelector("#confete").addEventListener("click", () => celebrar(120));
+      celebrar();
+    </script>
+  </body>
+</html>

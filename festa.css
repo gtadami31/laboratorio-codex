@@ -1,0 +1,120 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: white;
+  background: #170828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, #e73378 0, transparent 30%),
+    radial-gradient(circle at 85% 25%, #493cff 0, transparent 30%),
+    radial-gradient(circle at 50% 90%, #ff8a1f 0, transparent 32%),
+    #170828;
+}
+
+.luzes {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(110deg, transparent 0 13%, rgb(255 255 255 / 6%) 14% 15%);
+  animation: girar 8s linear infinite;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 100%);
+  padding: 64px 40px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 36px;
+  background: rgb(28 10 48 / 72%);
+  box-shadow: 0 30px 100px rgb(0 0 0 / 48%);
+  text-align: center;
+  backdrop-filter: blur(16px);
+}
+
+.convite {
+  color: #ffd84d;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+
+h1 {
+  margin: 18px 0;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  line-height: 1;
+}
+
+p {
+  color: #eadbf4;
+  font-size: 1.15rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+button,
+a {
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button {
+  background: #ffd84d;
+  color: #281200;
+}
+
+a {
+  background: rgb(255 255 255 / 14%);
+  color: white;
+}
+
+#chuva {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#chuva i {
+  position: absolute;
+  top: -30px;
+  width: 10px;
+  height: 18px;
+  border-radius: 2px;
+  animation: cair linear forwards;
+}
+
+@keyframes cair {
+  to {
+    translate: 0 110vh;
+    rotate: 720deg;
+  }
+}
+
+@keyframes girar {
+  50% {
+    filter: hue-rotate(90deg);
+  }
+}
