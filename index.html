@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratório Codex</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <span class="tag">PRIMEIRO PROJETO</span>
+      <h1>Olá, GTA! 👋</h1>
+      <p>
+        Esta página foi criada no Codex, está salva no seu computador e será
+        versionada com Git e GitHub.
+      </p>
+      <button id="botao">Testar página</button>
+      <p id="mensagem" aria-live="polite"></p>
+    </main>
+
+    <script>
+      const botao = document.querySelector("#botao");
+      const mensagem = document.querySelector("#mensagem");
+
+      botao.addEventListener("click", () => {
+        mensagem.textContent = "Funcionou! Seu primeiro site está rodando.";
+      });
+    </script>
+  </body>
+</html>
